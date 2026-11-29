@@ -32,9 +32,9 @@ jobs:
       TF_VAR_vpc_cidr: ${{ matrix.cidr }}
       TF_VAR_app_secret: ${{ matrix.env == 'dev' && secrets.APP_SECRET_DEV || secrets.APP_SECRET_PROD }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.17.2
           terraform_wrapper: false
@@ -55,7 +55,7 @@ jobs:
           terraform show -no-color tfplan > plan.txt
 
       - name: Commentaire du plan sur la PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           PLAN_ENV: ${{ matrix.env }}
         with:
@@ -72,7 +72,7 @@ jobs:
   checkov:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Scan checkov (projet et module)
         uses: bridgecrewio/checkov-action@v12
